@@ -289,7 +289,9 @@ const SIZE = 4;
 // ── État ────────────────────────────────────────────────────────────────────
 let board = [];       // tableau 4×4 de valeurs (0 = vide)
 let score = 0;
+const BEST_KEY = '2048-best';
 let best  = 0;
+try { best = parseInt(localStorage.getItem(BEST_KEY), 10) || 0; } catch (e) {}
 let won   = false;    // a-t-on atteint 2048 ?
 let keepPlaying = false; // continue après victoire
 
@@ -389,6 +391,7 @@ function updateScoreDisplay() {
     best = score;
   }
   document.getElementById('best').textContent = best;
+  try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
 }
 
 // ── Logique de mouvement ─────────────────────────────────────────────────────
